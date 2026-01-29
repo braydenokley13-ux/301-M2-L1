@@ -738,68 +738,138 @@
                 ]
             },
 
-            // ROUND 7: Marcus Reid Speaks
+            // ROUND 7A: Transparency Path - Marcus Reid's Support
             {
                 round: 7,
-                title: "The Player's Dilemma",
-                context: "Day 6. Marcus Reid has been silent through all of this. His agent calls: 'Marcus wants to make a statement. He's feeling betrayed—by the leak, by the organization, by the media circus. He's considering requesting a trade. We need to know where you stand before he goes public.' Reid is your franchise player, averaging 28 PPG. Losing him would be catastrophic.",
+                path: 'transparency',
+                title: "Reid Needs Reassurance",
+                context: "Day 7. Marcus Reid calls you directly—not through his agent. 'I saw you being honest with everyone. I respect that. But I need to know: are you going to let the league make me the villain here?' Your transparency strategy has earned his trust, but he's vulnerable. ESPN is speculating about his involvement. How do you protect him while maintaining your honest approach?",
                 options: [
                     {
-                        id: "7a",
-                        label: "Support him publicly: 'Release a joint statement emphasizing Reid's innocence and the team's support'",
-                        consequence: "You draft a statement together: 'Marcus Reid has been a model professional and outstanding member of our community. Any suggestion he violated league rules is false.' Reid appreciates your loyalty. He decides to stay. His agent tells ESPN 'Phoenix stood by Marcus when it mattered.' But the league notes you're defending potential violations. Your legal position weakens, but you've kept your star.",
-                        meters: { trust: +20, legal: -15, revenue: +20, control: +10 }
+                        id: "7a1",
+                        label: "Public statement of support: 'Release a clear statement that Reid was unaware of any cap violations'",
+                        consequence: "You go on record: 'Marcus Reid had no knowledge of the organizational decisions that led to this investigation. He is a victim of poor management, not a participant.' Reid is grateful. Fans rally around him. But the league questions how payments to his family happened without his knowledge. Your credibility takes a small hit, but you've protected your star and maintained team unity.",
+                        meters: { trust: +15, legal: -10, revenue: +20, control: +5 }
                     },
                     {
-                        id: "7b",
-                        label: "Distance yourself: 'Make it clear Reid's personal finances are separate from team decisions'",
-                        consequence: "You release a carefully worded statement that basically throws Reid to the wolves: 'Player compensation matters are between individuals and the league.' Reid is furious. Two days later, his agent formally requests a trade. ESPN's Shams Charania reports it within minutes. Your franchise value drops. Fans are outraged you betrayed your star. You've protected the organization legally but destroyed team chemistry.",
-                        meters: { trust: -25, legal: +20, revenue: -30, control: +5 }
+                        id: "7a2",
+                        label: "Honest conversation: 'Tell Reid to cooperate fully with the league and tell his truth'",
+                        consequence: "You tell Reid: 'Be honest about everything you knew or didn't know. The truth will protect you better than any statement I could write.' Reid testifies to the league that he knew his family received money but was told it was legal. The league appreciates his honesty. ESPN reports 'Reid cooperating fully.' You've maintained your transparency, though Reid's involvement is now on record.",
+                        meters: { trust: +20, legal: -15, revenue: +10, control: +10 }
                     },
                     {
-                        id: "7c",
-                        label: "Private meeting: 'Invite Reid to a confidential one-on-one to align your stories'",
-                        consequence: "You meet Reid at a private location. It's emotional—he feels used, you feel defensive. After two hours, you reach an understanding: neither of you will say anything that hurts the other. Reid tells reporters 'I believe in this organization' without specifics. You do the same. It's an uneasy truce, but it holds. The league can't play you against each other. Trust is damaged but the relationship survives.",
-                        meters: { trust: +10, legal: +10, revenue: +10, control: +15 }
+                        id: "7a3",
+                        label: "Joint accountability: 'We made mistakes together, we'll face consequences together'",
+                        consequence: "You and Reid hold a joint press conference. 'We're in this together,' you say. Reid admits his family received payments and that he should have asked more questions. It's a risky move—admitting shared responsibility. But fans see authentic leadership. Sponsors appreciate the maturity. The league notes your continued cooperation. You've deepened your partnership with your star player.",
+                        meters: { trust: +25, legal: -20, revenue: +15, control: +15 }
                     },
                     {
-                        id: "7d",
-                        label: "Let him decide: 'Tell Reid's agent you won't influence his statement—he should do what's right for him'",
-                        consequence: "You take the high road. Reid's agent is surprised by your restraint. Reid ultimately releases a nuanced statement: 'I'm focused on basketball. The league will determine facts. I trust the process.' It's neutral—doesn't help you, doesn't hurt you. Reid stays, but your relationship is forever changed. He's cordial but distant. The uncertainty lingers, but you've respected his autonomy. Some leaders praise your approach.",
-                        meters: { trust: +15, legal: 0, revenue: +5, control: 0 }
+                        id: "7a4",
+                        label: "Keep him out of it: 'Reid, focus on basketball. Let us handle the league investigation'",
+                        consequence: "You tell Reid to stay silent and focus on the season. He appreciates you trying to protect him, but media speculation grows. Without his voice, narratives form without facts. ESPN's Jackie MacMullan writes a sympathetic profile of Reid as 'collateral damage.' Your relationship with Reid is good, but the story spirals beyond your control.",
+                        meters: { trust: +10, legal: 0, revenue: +5, control: -15 }
                     }
                 ]
             },
 
-            // ROUND 8: The Final Ruling
+            // ROUND 7B: Legal Path - Marcus Reid's Lawyer
             {
-                round: 8,
-                title: "Commissioner's Verdict",
-                context: "Day 14. After two weeks of investigation, the NBA announces its findings. Commissioner Adam Silver will deliver the ruling in a press conference at 3 PM ET. Your phone rings—it's Deputy Commissioner Tatum with a 5-minute heads-up on what's coming. You have one last decision: how to respond immediately after the announcement.",
+                round: 7,
+                path: 'legal',
+                title: "Reid Lawyers Up",
+                context: "Day 7. Marcus Reid's agent Rich Paul calls with an edge in his voice: 'Your legal warfare strategy is making Marcus radioactive. Three endorsement deals are on hold. His lawyer says you're using him as a shield. We need to coordinate legal strategies or we're going separate ways.' Your aggressive legal approach has created tension with your star player's camp.",
                 options: [
                     {
-                        id: "8a",
-                        label: "Accept the ruling gracefully: 'Release a statement accepting penalties and committing to move forward'",
-                        consequence: "The league announces: $8.5M fine, loss of 2027 and 2029 second-round picks, and mandatory compliance officer for 3 years. It's substantial but survivable. You release a statement within minutes: 'We accept the Commissioner's decision and commit to the highest standards going forward.' Silver personally thanks you for your professionalism. Sponsors appreciate the closure. The saga ends with your reputation bruised but intact.",
-                        meters: { trust: +20, legal: -10, revenue: +10, control: +10 }
+                        id: "7b1",
+                        label: "Separate legal strategies: 'Tell Reid's team to do what's best for Marcus—we'll handle our defense'",
+                        consequence: "You give Reid's camp independence. His lawyer immediately releases a statement: 'Mr. Reid was not a party to any organizational decisions regarding payments. He had no involvement in cap management.' It's smart for him but terrible for you—he's thrown the organization under the bus. The league now has Reid potentially as a witness against you. Sponsors worry about the divided front.",
+                        meters: { trust: -15, legal: +10, revenue: -20, control: -10 }
                     },
                     {
-                        id: "8b",
-                        label: "Appeal the decision: 'Announce immediate plans to appeal through league arbitration'",
-                        consequence: "The league announces harsh penalties: $12M fine, loss of 2026 first-round pick, and suspension of your GM for 2 years. You announce you'll appeal. 'These penalties are disproportionate and not supported by precedent,' your statement reads. The story continues for another 6 months. Media coverage drags on. Sponsors lose patience. You eventually lose the appeal and look stubborn. The extended fight damages you more than the original penalties.",
-                        meters: { trust: -15, legal: +15, revenue: -15, control: +5 }
+                        id: "7b2",
+                        label: "Joint defense agreement: 'Bring Reid into our legal strategy—we're stronger together'",
+                        consequence: "You propose a formal joint defense agreement. Reid's lawyer is skeptical but agrees. You coordinate statements, share legal research, and present a unified front. The league sees a tougher opponent. ESPN reports 'Thunder and Reid forming legal wall.' But this entangles Reid further in the scandal. His endorsement deals are definitely on ice now, and he resents being dragged deeper in.",
+                        meters: { trust: -10, legal: +25, revenue: -15, control: +20 }
                     },
                     {
-                        id: "8c",
-                        label: "Frame it as a learning moment: 'Hold a press conference emphasizing reforms and a new era of compliance'",
-                        consequence: "The league announces moderate penalties: $6M fine, one second-round pick, and compliance measures. Instead of just accepting it, you hold a press conference. 'This was a painful lesson. Here's how we're changing...' You announce a new Ethics Office, mandatory training for all executives, and a whistleblower hotline. Media covers your proactive response positively. The league appreciates you taking it seriously. You've turned a scandal into a reform story.",
-                        meters: { trust: +25, legal: -5, revenue: +15, control: +20 }
+                        id: "7b3",
+                        label: "Financial compensation: 'Offer to cover Reid's legal fees and compensate for lost endorsements'",
+                        consequence: "You offer Reid $3M to cover his legal costs and endorsement losses. Rich Paul is surprised. 'This is the right thing to do,' he says. Reid stays loyal. But your CFO warns this could be seen as paying for silence. ESPN gets wind of the payment and reports 'Thunder paying Reid millions during investigation.' The optics are terrible, but you've kept your star and his lawyers aligned with you.",
+                        meters: { trust: -20, legal: +5, revenue: -10, control: +15 }
                     },
                     {
-                        id: "8d",
-                        label: "Attack the process: 'Claim the investigation was biased and politically motivated'",
-                        consequence: "The league announces: $15M fine (highest in NBA history), loss of 2026 and 2027 first-rounders, and your owner is suspended from team operations for 2 years. You call it 'a witch hunt.' Silver responds in his press conference: 'The evidence was overwhelming. Their lack of accountability is concerning.' You've turned a serious problem into an existential crisis. Sponsors flee. Fans organize boycotts. The damage is catastrophic and irreparable.",
-                        meters: { trust: -40, legal: +10, revenue: -40, control: -20 }
+                        id: "7b4",
+                        label: "Trade threat: 'Hint that if Reid's camp doesn't cooperate, you might explore trade options'",
+                        consequence: "This is hardball. You let it be known through back channels that non-cooperation could lead to a trade. Rich Paul leaks it immediately. Twitter explodes. Fans are outraged. 'Thunder threatening to trade Reid to shut him up,' reads the headlines. Reid requests a trade the next day. Your franchise player is gone. You've maintained legal control but destroyed your team's future and fan trust.",
+                        meters: { trust: -35, legal: +15, revenue: -35, control: +10 }
+                    }
+                ]
+            },
+
+            // ROUND 8A: Transparency Path - Graceful Resolution
+            {
+                round: 8,
+                path: 'transparency',
+                title: "The Commissioner's Decision",
+                context: "Day 14. Commissioner Silver holds a press conference. 'The Phoenix Thunder cooperated fully with our investigation. While serious violations occurred, their transparency and accountability have been noted.' He announces the penalties. Your approach has earned respect. Now, how do you respond to close this chapter?",
+                options: [
+                    {
+                        id: "8a1",
+                        label: "Accept with humility: 'We accept the Commissioner's decision and thank him for a fair process'",
+                        consequence: "The penalties: $6.5M fine, loss of one 2027 second-round pick, and a compliance officer for 2 years. You release a statement: 'We accept this decision. We've learned from our mistakes and will be a model organization.' Silver tweets his appreciation for your professionalism. Sponsors begin renewing conversations. Fans start to forgive. The transparency strategy has paid off—you've survived with dignity.",
+                        meters: { trust: +30, legal: -5, revenue: +20, control: +15 }
+                    },
+                    {
+                        id: "8a2",
+                        label: "Reform announcement: 'Use this moment to announce major compliance reforms'",
+                        consequence: "Beyond accepting penalties, you announce: new VP of Compliance, third-party audits, ethics training for all staff, and a public quarterly transparency report. The league calls it 'unprecedented.' Harvard Business School reaches out about a case study. You've turned scandal into leadership. The penalties are the same, but you've created a national model for organizational accountability.",
+                        meters: { trust: +35, legal: -10, revenue: +25, control: +25 }
+                    },
+                    {
+                        id: "8a3",
+                        label: "Thank the critics: 'Release a statement thanking media and fans for holding us accountable'",
+                        consequence: "Your statement thanks ESPN for investigative journalism, fans for their passion, and the league for thorough oversight. It's radical humility. Stephen A. Smith reads it on air and says 'This is how you handle a crisis.' The Atlantic writes a feature on your crisis management. Some see it as performative, but most see genuine growth. You've redefined what accountability looks like in pro sports.",
+                        meters: { trust: +40, legal: -5, revenue: +15, control: +20 }
+                    },
+                    {
+                        id: "8a4",
+                        label: "Request harsher penalties: 'Argue the penalties should be stronger to send a message'",
+                        consequence: "This is bold: you actually request additional sanctions. 'We want to prove our commitment to change,' you say. Silver is stunned but respects it. You self-impose an additional $2M fine to go to youth basketball programs. Media calls it 'unprecedented contrition.' But your owner is furious—you've cost extra money. Players think you're grandstanding. It's principled but may have gone too far.",
+                        meters: { trust: +25, legal: -15, revenue: +5, control: +10 }
+                    }
+                ]
+            },
+
+            // ROUND 8B: Legal Path - Final Showdown
+            {
+                round: 8,
+                path: 'legal',
+                title: "The Verdict",
+                context: "Day 14. After your aggressive legal strategy, Commissioner Silver's press conference tone is stern. 'Despite limited cooperation, our investigation found substantial violations. The Thunder's approach has been noted.' The penalties will reflect your combative stance. How do you respond to protect what's left?",
+                options: [
+                    {
+                        id: "8b1",
+                        label: "Accept but fight publicly: 'Accept penalties but claim they're excessive for political reasons'",
+                        consequence: "Penalties: $11M fine, loss of 2026 and 2028 second-round picks, compliance officer for 4 years. You accept but release a statement calling them 'disproportionate to precedent.' Media is split. Some fans see a fighter, others see denial. The league is done with you—Silver pointedly doesn't acknowledge your statement. You've survived but burned bridges. Sponsors slowly return, but relationships are forever changed.",
+                        meters: { trust: +5, legal: +10, revenue: +5, control: +10 }
+                    },
+                    {
+                        id: "8b2",
+                        label: "Appeal everything: 'Immediately file appeals on all penalties through arbitration'",
+                        consequence: "You go to war. Appeals, motions, legal briefs—this will drag on for 18 months. Your legal fees hit $8M. The ongoing battle dominates coverage. Three sponsors exit entirely. Players request trades because of the chaos. A year later, you lose most appeals and the penalties increase for 'bad faith process.' Your legal gamble has failed catastrophically. The organization is damaged beyond the original scandal.",
+                        meters: { trust: -25, legal: +20, revenue: -30, control: +5 }
+                    },
+                    {
+                        id: "8b3",
+                        label: "Late pivot to humility: 'Release a contrite statement accepting responsibility'",
+                        consequence: "After all your legal warfare, you suddenly shift: 'We've been in fight mode, but now it's time to accept responsibility and move forward.' It's jarring. Media calls it calculated. Fans are confused—'Make up your mind!' Silver's office notes the change but doesn't trust it. Your legal strategy created expectations you're now abandoning. Neither the fighters nor the reformers trust you. You're stuck in no-man's land.",
+                        meters: { trust: +10, legal: -5, revenue: +10, control: -10 }
+                    },
+                    {
+                        id: "8b4",
+                        label: "Defiance: 'Reject penalties and threaten litigation against the NBA'",
+                        consequence: "Nuclear option. You call the penalties 'unlawful' and threaten federal court. The NBA suspends your franchise from league activities pending resolution. Your owner is forced out. Sponsors flee completely. Nike terminates with cause. Reid's trade request goes through—you get pennies on the dollar. The legal battle continues, but your organization is destroyed. This is the worst-case scenario—you've lost everything fighting a battle you couldn't win.",
+                        meters: { trust: -40, legal: +25, revenue: -45, control: -25 }
                     }
                 ]
             }
@@ -877,12 +947,31 @@
                 // Explicit branching
                 nextRoundIndex = decisions.findIndex(d => d.round === option.nextRound);
             } else {
-                // Check if we need to branch based on path
-                if (roundIndex === 3) { // After round 4, check path
+                // Path-based branching logic
+                if (roundIndex === 3) {
+                    // After round 4, branch to round 5 based on path
                     if (gameState.path === 'transparency') {
-                        nextRoundIndex = 4; // Round 5A
+                        nextRoundIndex = 4; // Round 5A (transparency)
                     } else if (gameState.path === 'legal') {
-                        nextRoundIndex = 5; // Round 5B (labeled as round 6 in data)
+                        nextRoundIndex = 5; // Round 6 (legal)
+                    } else {
+                        nextRoundIndex = roundIndex + 1;
+                    }
+                } else if (roundIndex === 4 || roundIndex === 5) {
+                    // After round 5/6, go to appropriate round 7
+                    if (gameState.path === 'transparency') {
+                        nextRoundIndex = 6; // Round 7A (transparency)
+                    } else if (gameState.path === 'legal') {
+                        nextRoundIndex = 7; // Round 7B (legal)
+                    } else {
+                        nextRoundIndex = roundIndex + 1;
+                    }
+                } else if (roundIndex === 6 || roundIndex === 7) {
+                    // After round 7, go to appropriate round 8
+                    if (gameState.path === 'transparency') {
+                        nextRoundIndex = 8; // Round 8A (transparency)
+                    } else if (gameState.path === 'legal') {
+                        nextRoundIndex = 9; // Round 8B (legal)
                     } else {
                         nextRoundIndex = roundIndex + 1;
                     }
