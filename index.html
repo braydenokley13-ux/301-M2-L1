@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESPN Crisis Manager: The Salary Cap Leak</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: #0a0a0a;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+
+        .header {
+            background: linear-gradient(90deg, #d32f2f 0%, #c62828 100%);
+            padding: 20px 30px;
+            text-align: center;
+            border-bottom: 3px solid #ff5252;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 5px;
+        }
+
+        .header .subtitle {
+            font-size: 14px;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .intro-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #e0e0e0;
+            margin-bottom: 25px;
+        }
+
+        .intro-text h2 {
+            color: #ff5252;
+            font-size: 22px;
+            margin-bottom: 15px;
+            margin-top: 25px;
+        }
+
+        .intro-text ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .intro-text li {
+            margin-bottom: 8px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff5252 0%, #d32f2f 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+            max-width: 300px;
+            margin: 20px auto;
+            display: block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 82, 82, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .meters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .meter {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+
+        .meter-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .meter-name {
+            color: #ff5252;
+        }
+
+        .meter-value {
+            color: #ffffff;
+        }
+
+        .meter-bar {
+            height: 12px;
+            background: #2d2d2d;
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .meter-fill {
+            height: 100%;
+            transition: all 0.6s ease;
+            border-radius: 6px;
+        }
+
+        .meter-fill.trust {
+            background: linear-gradient(90deg, #4caf50 0%, #66bb6a 100%);
+        }
+
+        .meter-fill.legal {
+            background: linear-gradient(90deg, #ff9800 0%, #ffa726 100%);
+        }
+
+        .meter-fill.revenue {
+            background: linear-gradient(90deg, #2196f3 0%, #42a5f5 100%);
+        }
+
+        .meter-fill.control {
+            background: linear-gradient(90deg, #9c27b0 0%, #ab47bc 100%);
+        }
+
+        .round-info {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 4px solid #ff5252;
+        }
+
+        .round-number {
+            color: #ff5252;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .round-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .round-context {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #cccccc;
+        }
+
+        .options {
+            display: grid;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .option-btn {
+            background: #1a1a1a;
+            border: 2px solid #333;
+            padding: 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .option-btn:hover {
+            border-color: #ff5252;
+            background: #252525;
+            transform: translateX(5px);
+        }
+
+        .option-btn:focus {
+            outline: 2px solid #ff5252;
+            outline-offset: 2px;
+        }
+
+        .consequence {
+            background: #252525;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-left: 4px solid #ff9800;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .consequence-title {
+            color: #ff9800;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .consequence-text {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+
+        .meter-changes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .meter-change {
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .meter-change.positive {
+            background: rgba(76, 175, 80, 0.2);
+            color: #66bb6a;
+        }
+
+        .meter-change.negative {
+            background: rgba(244, 67, 54, 0.2);
+            color: #ef5350;
+        }
+
+        .results {
+            text-align: center;
+        }
+
+        .results-tier {
+            font-size: 36px;
+            font-weight: 700;
+            margin: 20px 0;
+            color: #ff5252;
+        }
+
+        .results-score {
+            font-size: 48px;
+            font-weight: 700;
+            margin: 15px 0;
+            color: #ffffff;
+        }
+
+        .results-meters {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .results-meter {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+
+        .results-meter-name {
+            font-size: 14px;
+            color: #ff5252;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .results-meter-value {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .takeaways {
+            background: #1a1a1a;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .takeaways h3 {
+            color: #ff5252;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .takeaways ul {
+            list-style: none;
+        }
+
+        .takeaways li {
+            padding: 10px 0;
+            border-bottom: 1px solid #333;
+            line-height: 1.6;
+        }
+
+        .takeaways li:last-child {
+            border-bottom: none;
+        }
+
+        .claim-code {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border: 2px solid #ff5252;
+        }
+
+        .claim-code-label {
+            font-size: 14px;
+            color: #cccccc;
+            margin-bottom: 10px;
+        }
+
+        .claim-code-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ff5252;
+            letter-spacing: 2px;
+            font-family: 'Courier New', monospace;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .round-title {
+                font-size: 20px;
+            }
+
+            .results-tier {
+                font-size: 28px;
+            }
+
+            .results-score {
+                font-size: 36px;
+            }
+
+            .results-meters {
+                grid-template-columns: 1fr;
+            }
+
+            .meters {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .continue-btn {
+            background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+            margin-top: 20px;
+        }
+
+        .continue-btn:hover {
+            box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏀 ESPN CRISIS MANAGER</h1>
+            <div class="subtitle">The Salary Cap Leak Scandal</div>
+        </div>
+
+        <div class="content">
+            <!-- INTRO SCREEN -->
+            <div id="intro-screen" class="screen active">
+                <div class="intro-text">
+                    <h2>Welcome to the Crisis Room</h2>
+                    <p>You're the Executive VP of the <strong>Phoenix Thunder</strong>, a mid-market NBA franchise. This morning, ESPN broke a story that will test every crisis management skill you have.</p>
+
+                    <p><strong>The Situation:</strong> A recorded phone call between your GM and a team consultant has leaked. In it, they discuss <strong>$2.3M in undisclosed payments</strong> to star forward Marcus Reid's family—payments made outside the official $136M salary cap structure.</p>
+
+                    <h2>Your Mission</h2>
+                    <p>Navigate 8 critical decisions as the scandal unfolds. Every choice affects four key metrics:</p>
+                    <ul>
+                        <li><strong>Trust</strong> - Public and stakeholder credibility</li>
+                        <li><strong>Legal</strong> - League compliance and legal exposure</li>
+                        <li><strong>Revenue</strong> - Sponsor and media partnership value</li>
+                        <li><strong>Control</strong> - Organizational control of the narrative</li>
+                    </ul>
+
+                    <h2>What You'll Face</h2>
+                    <ul>
+                        <li>Real NBA salary cap mechanics ($136M team cap, 2024-25 season)</li>
+                        <li>Stakeholder pressure: League office, sponsors (Nike, local partners), media, players</li>
+                        <li>Branching paths based on your strategy (transparency vs. legal defense)</li>
+                        <li>Realistic consequences including fines, draft pick losses, organizational suspensions</li>
+                    </ul>
+
+                    <p style="margin-top: 20px;"><strong>Time to complete:</strong> 8-10 minutes</p>
+                </div>
+
+                <button class="btn" onclick="startGame()">Enter the Crisis Room</button>
+            </div>
+
+            <!-- GAME SCREEN -->
+            <div id="game-screen" class="screen">
+                <div class="meters" id="meters">
+                    <!-- Meters will be generated here -->
+                </div>
+
+                <div class="round-info">
+                    <div class="round-number" id="round-number">Round 1 of 8</div>
+                    <div class="round-title" id="round-title"></div>
+                    <div class="round-context" id="round-context"></div>
+                </div>
+
+                <div id="consequence-container"></div>
+
+                <div class="options" id="options">
+                    <!-- Options will be generated here -->
+                </div>
+            </div>
+
+            <!-- RESULTS SCREEN -->
+            <div id="results-screen" class="screen">
+                <div class="results">
+                    <div class="results-tier" id="results-tier"></div>
+                    <div class="results-score" id="results-score"></div>
+
+                    <div class="results-meters" id="results-meters">
+                        <!-- Final meters will be shown here -->
+                    </div>
+
+                    <div class="takeaways" id="takeaways">
+                        <h3>Key Takeaways</h3>
+                        <ul id="takeaways-list">
+                            <!-- Takeaways will be generated here -->
+                        </ul>
+                    </div>
+
+                    <div class="claim-code">
+                        <div class="claim-code-label">Your Completion Code</div>
+                        <div class="claim-code-value" id="claim-code"></div>
+                    </div>
+
+                    <button class="btn" onclick="resetGame()">Play Again</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game State
+        const gameState = {
+            currentRound: 0,
+            meters: {
+                trust: 100,
+                legal: 0,
+                revenue: 100,
+                control: 100
+            },
+            decisions: [],
+            path: 'default' // Can be 'transparency' or 'legal'
+        };
+
+        // Decision Data
+        const decisions = [
+            // ROUND 1: The Leak Breaks
+            {
+                round: 1,
+                title: "The News Breaks",
+                context: "7:42 AM. Your phone explodes with notifications. ESPN's Adrian Wojnarowski just posted: <strong>'BREAKING: Phoenix Thunder executives caught on tape discussing $2.3M in off-books payments to Marcus Reid's family. League sources say investigation imminent.'</strong> Your owner is calling. The GM is panicking. You have 15 minutes before the morning news cycle hits full force. What's your first move?",
+                options: [
+                    {
+                        id: "1a",
+                        label: "Issue immediate denial: 'These allegations are completely false and fabricated'",
+                        consequence: "Your statement goes live within 10 minutes. Social media erupts—fans are split. NBA Commissioner Adam Silver's office releases a terse statement: 'We're reviewing the matter thoroughly.' Your denial buys time but creates a credibility trap if evidence surfaces. Your owner is relieved temporarily, but your legal team is nervous.",
+                        meters: { trust: -25, legal: +15, revenue: 0, control: +20 }
+                    },
+                    {
+                        id: "1b",
+                        label: "Full transparency: 'We're launching an internal investigation and will cooperate fully with the league'",
+                        consequence: "You take the high road. Commissioner Silver personally calls to thank you for your cooperation. ESPN's Ramona Shelburne tweets: 'Thunder showing real leadership here.' But sponsors are spooked—Nike's regional director sends a 'concerned' email. Your owner worries about admitting guilt, but respects your integrity.",
+                        meters: { trust: +20, legal: -10, revenue: +5, control: -15 }
+                    },
+                    {
+                        id: "1c",
+                        label: "Lawyer up immediately: 'No comment pending advice of counsel'",
+                        consequence: "Your legal team takes over. Media interprets this as admission of guilt. ESPN's Stephen A. Smith goes on a rant: 'They're hiding something!' Fan forums explode with conspiracy theories. The league office notes your non-cooperation. You maintain legal protection but lose narrative control fast.",
+                        meters: { trust: 0, legal: -20, revenue: -10, control: +10 }
+                    },
+                    {
+                        id: "1d",
+                        label: "Deflect to media ethics: 'We're appalled by ESPN's irresponsible reporting based on illegally obtained recordings'",
+                        consequence: "You go on the offensive. Some media members rally to your defense, but most see through it. Wojnarowski responds with receipts—he's got three independent sources. The deflection backfires. Your owner likes the fight, but you've made ESPN an enemy. The league office frowns on attacking credible journalists.",
+                        meters: { trust: -30, legal: 0, revenue: 0, control: +15 }
+                    }
+                ]
+            },
+
+            // ROUND 2: League Office Responds
+            {
+                round: 2,
+                title: "The Commissioner's Call",
+                context: "10:15 AM. NBA Deputy Commissioner Mark Tatum is on the line. His tone is professional but firm: 'We need full documentation of all player compensation since 2021. Financial records, emails, text messages. We're sending auditors to Phoenix tomorrow. This could be draft picks, significant fines, or worse.' How do you respond?",
+                options: [
+                    {
+                        id: "2a",
+                        label: "Full cooperation: 'Our books are open. We'll provide everything within 24 hours'",
+                        consequence: "Tatum appreciates your professionalism. 'This helps,' he says. Your legal team scrambles to compile three years of records. The transparency scores points with the league but exposes every gray area in your organization. A junior accountant finds $400K in 'consulting fees' that look suspicious. You're committed now.",
+                        meters: { trust: +15, legal: -15, revenue: 0, control: -10 }
+                    },
+                    {
+                        id: "2b",
+                        label: "Negotiate scope: 'We'll cooperate, but we need clarity on what you're actually investigating'",
+                        consequence: "Tatum pauses. 'Are you saying you won't provide records?' You clarify you want parameters. He agrees to limit the scope to Marcus Reid-related transactions since 2022. You've bought some breathing room, but the league notes your reluctance. Your legal team appreciates the boundary-setting.",
+                        meters: { trust: 0, legal: +10, revenue: -5, control: +15 }
+                    },
+                    {
+                        id: "2c",
+                        label: "Stonewall: 'We need to consult with our attorneys before turning over any proprietary business records'",
+                        consequence: "Long silence on the line. 'I see,' Tatum says coldly. 'We'll proceed accordingly.' He hangs up. Within an hour, ESPN reports 'Thunder refusing to cooperate with league investigation.' Your owner is livid—this looks terrible. The legal protection might be worth it, but you've declared war on the league office.",
+                        meters: { trust: -20, legal: +25, revenue: -15, control: +5 }
+                    },
+                    {
+                        id: "2d",
+                        label: "Shift blame: 'Our GM acted without ownership approval. We're conducting our own internal investigation'",
+                        consequence: "Tatum takes notes silently. Your GM learns about this from Twitter and immediately lawyers up. He tweets: 'I was following ownership directives.' Now you have a civil war inside the organization. The league sees dysfunction. Sponsors see chaos. Your owner quietly approves of you creating a scapegoat, but team morale craters.",
+                        meters: { trust: -15, legal: +5, revenue: -10, control: +10 }
+                    }
+                ]
+            },
+
+            // ROUND 3: Sponsor Crisis
+            {
+                round: 3,
+                title: "Nike's Ultimatum",
+                context: "2:30 PM. Your largest sponsor, Nike, has requested an 'urgent call.' Their VP of Partnerships, Sarah Chen, doesn't waste time: 'We have a $25M-per-year partnership with Phoenix. Our brand can't be associated with cheating. We're getting internal pressure to pause all Thunder marketing. Give me a reason not to.' Your revenue stream is on the line.",
+                options: [
+                    {
+                        id: "3a",
+                        label: "Proactive transparency call: 'Sarah, here's exactly what happened and here's our remediation plan'",
+                        consequence: "You spend 45 minutes walking her through everything—the payments, how they happened, your investigation findings, and your commitment to compliance. She's impressed by your candor. 'This is what I needed to hear,' she says. Nike doesn't pull out, but they quietly pause a planned jersey redesign campaign. You've saved the partnership but shown vulnerability.",
+                        meters: { trust: +10, legal: -5, revenue: +15, control: 0 }
+                    },
+                    {
+                        id: "3b",
+                        label: "Wait for them to call you: 'Let's not panic. Give them space and see if they actually pull the trigger'",
+                        consequence: "You decide to wait. Bad call. By 5 PM, Nike announces they're 'pausing all Thunder marketing initiatives pending resolution of league investigation.' The news hits your stock price (if you were public). Other sponsors—a regional auto dealer and a banking partner—immediately send similar letters. You lost the moment to control this.",
+                        meters: { trust: -10, legal: 0, revenue: -25, control: -15 }
+                    },
+                    {
+                        id: "3c",
+                        label: "Blame the player: 'Marcus Reid and his agent created this situation. We're the victims here'",
+                        consequence: "Sarah is silent for a moment. 'So you're throwing your star player under the bus?' she asks incredully. This leaks within hours. Reid's agent, Rich Paul, releases a statement: 'The Thunder paid his family consulting fees for legitimate business services. This smear campaign is disgraceful.' You've created an enemy and Nike pulls out anyway. Worst of both worlds.",
+                        meters: { trust: -30, legal: 0, revenue: -20, control: 0 }
+                    },
+                    {
+                        id: "3d",
+                        label: "Offer them increased visibility: 'We'll give Nike additional courtside branding and social media pushes'",
+                        consequence: "You're trying to solve a crisis with marketing perks. Sarah sees through it. 'This isn't about exposure, it's about brand integrity,' she says, disappointed. Nike moves to 'month-to-month' contract terms instead of the guaranteed multi-year deal. You've kept them aboard for now, but on their terms, not yours.",
+                        meters: { trust: -5, legal: 0, revenue: +5, control: -10 }
+                    }
+                ]
+            },
+
+            // ROUND 4: Social Media Firestorm
+            {
+                round: 4,
+                title: "Fans Turn Hostile",
+                context: "Day 2, 9:00 AM. Twitter/X is a warzone. #ThunderCheaters is trending nationally. Reddit's r/nba has a 50K-upvote thread with leaked details. Season ticket holders are threatening to cancel. Local sports radio is brutal. Your communications director says: 'We need to respond—today.' What's your strategy?",
+                options: [
+                    {
+                        id: "4a",
+                        label: "Social media apology video: Record a personal 2-minute statement taking responsibility",
+                        consequence: "You record a video in your office—no script, just raw honesty. 'We made mistakes. I made mistakes. We're fixing this.' It goes viral (12M views in 24 hours). Reactions are mixed—some fans appreciate the humanity, others see it as damage control. ESPN covers it extensively. You've regained some trust but shown weakness publicly. The league notes your admission.",
+                        meters: { trust: +25, legal: -20, revenue: +10, control: -20 },
+                        nextRound: 5,
+                        path: 'transparency'
+                    },
+                    {
+                        id: "4b",
+                        label: "Ignore it: 'Don't feed the trolls. This will blow over in 48 hours'",
+                        consequence: "You stay silent. It doesn't blow over. By day 3, local businesses start pulling Thunder merchandise. A fan organized a 'Sell the Team' rally outside your arena. 200 people show up. Media covers it as a 'grassroots revolt.' Your silence is interpreted as arrogance. Sponsors are furious you didn't defend the brand. Control has slipped entirely.",
+                        meters: { trust: -25, legal: 0, revenue: -15, control: -25 }
+                    },
+                    {
+                        id: "4c",
+                        label: "Town hall meeting: Invite season ticket holders to an open forum to hear their concerns",
+                        consequence: "You rent a hotel ballroom and invite 500 season ticket holders. It's intense—angry questions, emotional testimonials from longtime fans, even some support. You answer everything honestly. Local news covers it extensively. One fan stands and says, 'I still believe in this team.' Applause follows. You've turned some critics into allies, but the league sees this as trial-by-public-opinion.",
+                        meters: { trust: +20, legal: -15, revenue: +15, control: +5 },
+                        nextRound: 5,
+                        path: 'transparency'
+                    },
+                    {
+                        id: "4d",
+                        label: "Legal statement only: 'Our attorneys have advised against public comment during an active investigation'",
+                        consequence: "You release a sterile, legal statement. Fans erupt with anger. 'They don't even care what we think!' reads one viral tweet. Stephen A. Smith dedicates a segment to your 'cowardice.' But your legal team is thrilled—you've preserved attorney-client privilege and haven't made any admissions. The league can't use your public statements against you. Cold comfort when fans are burning jerseys.",
+                        meters: { trust: -15, legal: +25, revenue: -10, control: +10 },
+                        nextRound: 6,
+                        path: 'legal'
+                    }
+                ]
+            },
+
+            // ROUND 5A: Transparency Path - Internal Reckoning
+            {
+                round: 5,
+                title: "The Internal Audit",
+                context: "Day 4. Your forensic accountants have finished their review. The findings are damning: $2.3M in payments to Reid's family charity, $1.1M in 'consulting fees' to a shell company connected to another player's agent, and $600K in unexplained cash withdrawals by the GM. Total: $4M over the cap. Your CFO says: 'We need to decide what to disclose to the league.' You chose transparency—now commit to it.",
+                options: [
+                    {
+                        id: "5a1",
+                        label: "Disclose everything: 'Turn over the full audit report to the NBA immediately'",
+                        consequence: "You send all 247 pages to Deputy Commissioner Tatum. He calls within an hour: 'This is unprecedented cooperation. I can't promise leniency, but this matters.' The media learns you self-reported additional violations. Some call it 'noble,' others say you're 'rolling over.' Your legal exposure is maximized, but you've maintained moral authority. The Commissioner publicly acknowledges your 'integrity.'",
+                        meters: { trust: +30, legal: -30, revenue: +5, control: -10 }
+                    },
+                    {
+                        id: "5a2",
+                        label: "Disclose only Reid-related payments: 'Give them what they asked for—nothing more'",
+                        consequence: "You turn over the Reid documents but hold back the other findings. It's technically compliant. Three weeks later, ESPN gets tipped about the additional payments. Now you look like you were hiding evidence. The league feels betrayed. Your transparency strategy collapses. 'They had a chance to come clean and didn't,' tweets Woj. You've lost credibility with everyone.",
+                        meters: { trust: -35, legal: +10, revenue: -15, control: +5 }
+                    },
+                    {
+                        id: "5a3",
+                        label: "Fire the GM and CFO: 'Make it clear this was rogue behavior by terminated employees'",
+                        consequence: "You terminate both executives immediately. It's harsh, but it sends a message. The GM's lawyer calls it 'scapegoating' and threatens a wrongful termination suit. But the narrative shifts—the league sees you taking accountability seriously. Sponsors appreciate the decisive action. Players are nervous about the instability. Your owner backs you publicly but privately worries about the legal liability of these terminations.",
+                        meters: { trust: +15, legal: -10, revenue: +10, control: +15 }
+                    },
+                    {
+                        id: "5a4",
+                        label: "Negotiate with the league: 'Offer to self-impose penalties in exchange for closing the investigation'",
+                        consequence: "You propose a deal: Thunder self-imposes a $5M fine, forfeits one second-round pick, and implements new compliance measures. Tatum says he'll present it to the Commissioner. It's a bold move. A week later, the league accepts with modifications—$7M fine, two second-rounders, and mandatory third-party audits for 3 years. You've controlled the outcome but paid a real price. Fans and sponsors appreciate the finality.",
+                        meters: { trust: +10, legal: +15, revenue: +10, control: +20 }
+                    }
+                ]
+            },
+
+            // ROUND 5B: Legal Path - Hardball Defense
+            {
+                round: 6,
+                title: "The Legal Counterattack",
+                context: "Day 4. Your lead attorney, Katherine Morrison of a top national firm, has a strategy: 'We argue the payments were legitimate compensation for business services. Reid's father ran basketball camps—those were consulting fees. We attack the recording as illegally obtained. We threaten litigation if the league overreaches.' It's aggressive. It might work. Or it might blow up spectacularly.",
+                options: [
+                    {
+                        id: "5b1",
+                        label: "File preemptive lawsuit: 'Sue the league for violating your due process rights before they rule'",
+                        consequence: "You file in federal court. It's nuclear. The NBA releases a statement: 'We're disappointed the Thunder has chosen litigation over cooperation.' ESPN legal analysts call it a 'desperate move.' But you've delayed the league's investigation indefinitely. Your owner loves the fight. Sponsors hate the uncertainty. You're in a multi-year legal battle now. Players request trades.",
+                        meters: { trust: -30, legal: +40, revenue: -25, control: +15 }
+                    },
+                    {
+                        id: "5b2",
+                        label: "Threaten to expose other teams: 'Leak that Thunder has evidence of similar cap violations by 8 other franchises'",
+                        consequence: "Your attorney leaks to a reporter that 'Thunder's defense will include evidence that these practices are widespread across the NBA.' The league office is furious. Three other teams' owners call yours—some threatening, some nervous. You've created chaos. The league is now investigating other teams, diluting focus on you. But you've made powerful enemies. Silver considers lifetime bans for your ownership.",
+                        meters: { trust: -20, legal: +20, revenue: -15, control: +30 }
+                    },
+                    {
+                        id: "5b3",
+                        label: "Settle quietly: 'Negotiate a confidential settlement with the league—pay a fine but no public penalties'",
+                        consequence: "Your lawyer reaches out through back channels. After tense negotiations, the league agrees: $10M fine, no draft picks lost, no public discipline beyond a generic statement. You pay for discretion. ESPN never learns the full terms. Publicly, it looks like you got off easy. Privately, you've paid a fortune but protected your reputation. Other owners resent that you cut a deal.",
+                        meters: { trust: +5, legal: +15, revenue: +15, control: +25 }
+                    },
+                    {
+                        id: "5b4",
+                        label: "Go to war in the media: 'Launch a PR campaign claiming the league is persecuting small-market teams'",
+                        consequence: "You hire a crisis PR firm and flood the zone—op-eds, talk radio interviews, a mini-documentary on YouTube. 'Why does Phoenix get hammered while big markets get wrist slaps?' Your message resonates with some fans. But league sources tell reporters you're 'delusional' and 'deflecting from guilt.' The PR war exhausts your resources and alienates the Commissioner. You lose in the court of public opinion.",
+                        meters: { trust: -10, legal: 0, revenue: -20, control: +10 }
+                    }
+                ]
+            },
+
+            // ROUND 7: Marcus Reid Speaks
+            {
+                round: 7,
+                title: "The Player's Dilemma",
+                context: "Day 6. Marcus Reid has been silent through all of this. His agent calls: 'Marcus wants to make a statement. He's feeling betrayed—by the leak, by the organization, by the media circus. He's considering requesting a trade. We need to know where you stand before he goes public.' Reid is your franchise player, averaging 28 PPG. Losing him would be catastrophic.",
+                options: [
+                    {
+                        id: "7a",
+                        label: "Support him publicly: 'Release a joint statement emphasizing Reid's innocence and the team's support'",
+                        consequence: "You draft a statement together: 'Marcus Reid has been a model professional and outstanding member of our community. Any suggestion he violated league rules is false.' Reid appreciates your loyalty. He decides to stay. His agent tells ESPN 'Phoenix stood by Marcus when it mattered.' But the league notes you're defending potential violations. Your legal position weakens, but you've kept your star.",
+                        meters: { trust: +20, legal: -15, revenue: +20, control: +10 }
+                    },
+                    {
+                        id: "7b",
+                        label: "Distance yourself: 'Make it clear Reid's personal finances are separate from team decisions'",
+                        consequence: "You release a carefully worded statement that basically throws Reid to the wolves: 'Player compensation matters are between individuals and the league.' Reid is furious. Two days later, his agent formally requests a trade. ESPN's Shams Charania reports it within minutes. Your franchise value drops. Fans are outraged you betrayed your star. You've protected the organization legally but destroyed team chemistry.",
+                        meters: { trust: -25, legal: +20, revenue: -30, control: +5 }
+                    },
+                    {
+                        id: "7c",
+                        label: "Private meeting: 'Invite Reid to a confidential one-on-one to align your stories'",
+                        consequence: "You meet Reid at a private location. It's emotional—he feels used, you feel defensive. After two hours, you reach an understanding: neither of you will say anything that hurts the other. Reid tells reporters 'I believe in this organization' without specifics. You do the same. It's an uneasy truce, but it holds. The league can't play you against each other. Trust is damaged but the relationship survives.",
+                        meters: { trust: +10, legal: +10, revenue: +10, control: +15 }
+                    },
+                    {
+                        id: "7d",
+                        label: "Let him decide: 'Tell Reid's agent you won't influence his statement—he should do what's right for him'",
+                        consequence: "You take the high road. Reid's agent is surprised by your restraint. Reid ultimately releases a nuanced statement: 'I'm focused on basketball. The league will determine facts. I trust the process.' It's neutral—doesn't help you, doesn't hurt you. Reid stays, but your relationship is forever changed. He's cordial but distant. The uncertainty lingers, but you've respected his autonomy. Some leaders praise your approach.",
+                        meters: { trust: +15, legal: 0, revenue: +5, control: 0 }
+                    }
+                ]
+            },
+
+            // ROUND 8: The Final Ruling
+            {
+                round: 8,
+                title: "Commissioner's Verdict",
+                context: "Day 14. After two weeks of investigation, the NBA announces its findings. Commissioner Adam Silver will deliver the ruling in a press conference at 3 PM ET. Your phone rings—it's Deputy Commissioner Tatum with a 5-minute heads-up on what's coming. You have one last decision: how to respond immediately after the announcement.",
+                options: [
+                    {
+                        id: "8a",
+                        label: "Accept the ruling gracefully: 'Release a statement accepting penalties and committing to move forward'",
+                        consequence: "The league announces: $8.5M fine, loss of 2027 and 2029 second-round picks, and mandatory compliance officer for 3 years. It's substantial but survivable. You release a statement within minutes: 'We accept the Commissioner's decision and commit to the highest standards going forward.' Silver personally thanks you for your professionalism. Sponsors appreciate the closure. The saga ends with your reputation bruised but intact.",
+                        meters: { trust: +20, legal: -10, revenue: +10, control: +10 }
+                    },
+                    {
+                        id: "8b",
+                        label: "Appeal the decision: 'Announce immediate plans to appeal through league arbitration'",
+                        consequence: "The league announces harsh penalties: $12M fine, loss of 2026 first-round pick, and suspension of your GM for 2 years. You announce you'll appeal. 'These penalties are disproportionate and not supported by precedent,' your statement reads. The story continues for another 6 months. Media coverage drags on. Sponsors lose patience. You eventually lose the appeal and look stubborn. The extended fight damages you more than the original penalties.",
+                        meters: { trust: -15, legal: +15, revenue: -15, control: +5 }
+                    },
+                    {
+                        id: "8c",
+                        label: "Frame it as a learning moment: 'Hold a press conference emphasizing reforms and a new era of compliance'",
+                        consequence: "The league announces moderate penalties: $6M fine, one second-round pick, and compliance measures. Instead of just accepting it, you hold a press conference. 'This was a painful lesson. Here's how we're changing...' You announce a new Ethics Office, mandatory training for all executives, and a whistleblower hotline. Media covers your proactive response positively. The league appreciates you taking it seriously. You've turned a scandal into a reform story.",
+                        meters: { trust: +25, legal: -5, revenue: +15, control: +20 }
+                    },
+                    {
+                        id: "8d",
+                        label: "Attack the process: 'Claim the investigation was biased and politically motivated'",
+                        consequence: "The league announces: $15M fine (highest in NBA history), loss of 2026 and 2027 first-rounders, and your owner is suspended from team operations for 2 years. You call it 'a witch hunt.' Silver responds in his press conference: 'The evidence was overwhelming. Their lack of accountability is concerning.' You've turned a serious problem into an existential crisis. Sponsors flee. Fans organize boycotts. The damage is catastrophic and irreparable.",
+                        meters: { trust: -40, legal: +10, revenue: -40, control: -20 }
+                    }
+                ]
+            }
+        ];
+
+        // Initialize game
+        function startGame() {
+            document.getElementById('intro-screen').classList.remove('active');
+            document.getElementById('game-screen').classList.add('active');
+            loadRound(0);
+        }
+
+        // Load a round
+        function loadRound(index) {
+            const round = decisions[index];
+            gameState.currentRound = index;
+
+            document.getElementById('round-number').textContent = `Round ${round.round} of 8`;
+            document.getElementById('round-title').textContent = round.title;
+            document.getElementById('round-context').innerHTML = round.context;
+
+            // Clear consequence from previous round
+            document.getElementById('consequence-container').innerHTML = '';
+
+            // Render options
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+
+            round.options.forEach((option, optionIndex) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option.label;
+                btn.onclick = () => selectOption(index, optionIndex);
+                btn.setAttribute('tabindex', '0');
+                btn.onkeypress = (e) => {
+                    if (e.key === 'Enter') selectOption(index, optionIndex);
+                };
+                optionsContainer.appendChild(btn);
+            });
+
+            updateMeters();
+        }
+
+        // Handle option selection
+        function selectOption(roundIndex, optionIndex) {
+            const round = decisions[roundIndex];
+            const option = round.options[optionIndex];
+
+            // Store decision
+            gameState.decisions.push({
+                round: round.round,
+                option: option.label,
+                meters: option.meters
+            });
+
+            // Update path if specified
+            if (option.path) {
+                gameState.path = option.path;
+            }
+
+            // Apply meter changes
+            Object.keys(option.meters).forEach(meter => {
+                gameState.meters[meter] = Math.max(0, Math.min(100, gameState.meters[meter] + option.meters[meter]));
+            });
+
+            // Show consequence
+            showConsequence(option);
+
+            // Update meters with animation
+            updateMeters();
+
+            // Determine next round
+            let nextRoundIndex;
+            if (option.nextRound !== undefined) {
+                // Explicit branching
+                nextRoundIndex = decisions.findIndex(d => d.round === option.nextRound);
+            } else {
+                // Check if we need to branch based on path
+                if (roundIndex === 3) { // After round 4, check path
+                    if (gameState.path === 'transparency') {
+                        nextRoundIndex = 4; // Round 5A
+                    } else if (gameState.path === 'legal') {
+                        nextRoundIndex = 5; // Round 5B (labeled as round 6 in data)
+                    } else {
+                        nextRoundIndex = roundIndex + 1;
+                    }
+                } else {
+                    nextRoundIndex = roundIndex + 1;
+                }
+            }
+
+            // Clear options and show continue button
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+
+            if (nextRoundIndex < decisions.length) {
+                const continueBtn = document.createElement('button');
+                continueBtn.className = 'btn continue-btn';
+                continueBtn.textContent = 'Continue to Next Round';
+                continueBtn.onclick = () => loadRound(nextRoundIndex);
+                optionsContainer.appendChild(continueBtn);
+            } else {
+                const resultsBtn = document.createElement('button');
+                resultsBtn.className = 'btn continue-btn';
+                resultsBtn.textContent = 'View Final Results';
+                resultsBtn.onclick = showResults;
+                optionsContainer.appendChild(resultsBtn);
+            }
+        }
+
+        // Show consequence
+        function showConsequence(option) {
+            const container = document.getElementById('consequence-container');
+
+            const consequenceDiv = document.createElement('div');
+            consequenceDiv.className = 'consequence';
+
+            const title = document.createElement('div');
+            title.className = 'consequence-title';
+            title.textContent = 'Consequence';
+
+            const text = document.createElement('div');
+            text.className = 'consequence-text';
+            text.textContent = option.consequence;
+
+            const changesDiv = document.createElement('div');
+            changesDiv.className = 'meter-changes';
+
+            Object.keys(option.meters).forEach(meter => {
+                const change = option.meters[meter];
+                if (change !== 0) {
+                    const changeSpan = document.createElement('span');
+                    changeSpan.className = `meter-change ${change > 0 ? 'positive' : 'negative'}`;
+                    changeSpan.textContent = `${meter.toUpperCase()}: ${change > 0 ? '+' : ''}${change}`;
+                    changesDiv.appendChild(changeSpan);
+                }
+            });
+
+            consequenceDiv.appendChild(title);
+            consequenceDiv.appendChild(text);
+            consequenceDiv.appendChild(changesDiv);
+
+            container.innerHTML = '';
+            container.appendChild(consequenceDiv);
+        }
+
+        // Update meters display
+        function updateMeters() {
+            const metersContainer = document.getElementById('meters');
+            metersContainer.innerHTML = '';
+
+            const meterNames = {
+                trust: 'Trust',
+                legal: 'Legal Risk',
+                revenue: 'Revenue',
+                control: 'Control'
+            };
+
+            Object.keys(gameState.meters).forEach(meter => {
+                const meterDiv = document.createElement('div');
+                meterDiv.className = 'meter';
+
+                const value = gameState.meters[meter];
+
+                meterDiv.innerHTML = `
+                    <div class="meter-label">
+                        <span class="meter-name">${meterNames[meter]}</span>
+                        <span class="meter-value">${value}</span>
+                    </div>
+                    <div class="meter-bar">
+                        <div class="meter-fill ${meter}" style="width: ${value}%"></div>
+                    </div>
+                `;
+
+                metersContainer.appendChild(meterDiv);
+            });
+        }
+
+        // Calculate final score and show results
+        function showResults() {
+            const totalScore = Math.round(
+                (gameState.meters.trust +
+                 (100 - gameState.meters.legal) +
+                 gameState.meters.revenue +
+                 gameState.meters.control) / 4
+            );
+
+            let tier, takeaways;
+
+            if (totalScore >= 76) {
+                tier = "🏆 Crisis Captain";
+                takeaways = [
+                    "You demonstrated exceptional leadership under pressure, balancing transparency with strategic thinking.",
+                    "Your stakeholder management preserved key relationships while maintaining organizational integrity.",
+                    "The crisis was contained with minimal long-term damage to trust, revenue, and organizational control."
+                ];
+            } else if (totalScore >= 51) {
+                tier = "⚠️ Damage Control";
+                takeaways = [
+                    "You contained the immediate crisis but some relationships and trust were permanently damaged.",
+                    "Your decision-making showed both strengths and weaknesses in balancing competing priorities.",
+                    "The organization survives but will need significant work to rebuild credibility and partnerships."
+                ];
+            } else if (totalScore >= 26) {
+                tier = "🔥 PR Collapse";
+                takeaways = [
+                    "Critical mistakes compounded the crisis, leading to severe damage across multiple stakeholders.",
+                    "Legal exposure, sponsor flight, and public trust erosion will take years to recover from.",
+                    "The organization's reputation is severely compromised, requiring complete restructuring of leadership and processes."
+                ];
+            } else {
+                tier = "💀 Organizational Disaster";
+                takeaways = [
+                    "Your crisis management approach failed catastrophically across every dimension.",
+                    "The combination of legal liability, revenue loss, and trust destruction may be irreparable.",
+                    "This is a case study in how NOT to handle a crisis—every stakeholder has been alienated."
+                ];
+            }
+
+            // Generate tier-based claim code (2 codes per tier based on score)
+            let claimCode;
+
+            if (totalScore >= 76) {
+                // Crisis Captain tier - 2 codes
+                claimCode = totalScore >= 88 ? 'CAPTAIN-ELITE' : 'CAPTAIN-STRONG';
+            } else if (totalScore >= 51) {
+                // Damage Control tier - 2 codes
+                claimCode = totalScore >= 63 ? 'CONTROL-UPPER' : 'CONTROL-LOWER';
+            } else if (totalScore >= 26) {
+                // PR Collapse tier - 2 codes
+                claimCode = totalScore >= 38 ? 'COLLAPSE-MODERATE' : 'COLLAPSE-SEVERE';
+            } else {
+                // Organizational Disaster tier - 2 codes
+                claimCode = totalScore >= 13 ? 'DISASTER-CRITICAL' : 'DISASTER-TOTAL';
+            }
+
+            // Show results screen
+            document.getElementById('game-screen').classList.remove('active');
+            document.getElementById('results-screen').classList.add('active');
+
+            document.getElementById('results-tier').textContent = tier;
+            document.getElementById('results-score').textContent = `${totalScore}/100`;
+
+            // Show final meters
+            const resultsMetersContainer = document.getElementById('results-meters');
+            resultsMetersContainer.innerHTML = '';
+
+            const meterNames = {
+                trust: 'Trust',
+                legal: 'Legal Risk',
+                revenue: 'Revenue',
+                control: 'Control'
+            };
+
+            Object.keys(gameState.meters).forEach(meter => {
+                const meterDiv = document.createElement('div');
+                meterDiv.className = 'results-meter';
+                meterDiv.innerHTML = `
+                    <div class="results-meter-name">${meterNames[meter]}</div>
+                    <div class="results-meter-value">${gameState.meters[meter]}</div>
+                `;
+                resultsMetersContainer.appendChild(meterDiv);
+            });
+
+            // Show takeaways
+            const takeawaysList = document.getElementById('takeaways-list');
+            takeawaysList.innerHTML = '';
+            takeaways.forEach(takeaway => {
+                const li = document.createElement('li');
+                li.textContent = takeaway;
+                takeawaysList.appendChild(li);
+            });
+
+            document.getElementById('claim-code').textContent = claimCode;
+        }
+
+        // Reset game
+        function resetGame() {
+            gameState.currentRound = 0;
+            gameState.meters = {
+                trust: 100,
+                legal: 0,
+                revenue: 100,
+                control: 100
+            };
+            gameState.decisions = [];
+            gameState.path = 'default';
+
+            document.getElementById('results-screen').classList.remove('active');
+            document.getElementById('intro-screen').classList.add('active');
+        }
+
+        // Initialize meters on load
+        window.onload = () => {
+            updateMeters();
+        };
+    </script>
+</body>
+</html>

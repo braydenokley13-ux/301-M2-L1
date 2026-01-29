@@ -1019,8 +1019,22 @@
                 ];
             }
 
-            // Generate claim code
-            const claimCode = `ESPNLEAK-${Math.floor(1000 + Math.random() * 9000)}`;
+            // Generate tier-based claim code (2 codes per tier based on score)
+            let claimCode;
+
+            if (totalScore >= 76) {
+                // Crisis Captain tier - 2 codes
+                claimCode = totalScore >= 88 ? 'CAPTAIN-ELITE' : 'CAPTAIN-STRONG';
+            } else if (totalScore >= 51) {
+                // Damage Control tier - 2 codes
+                claimCode = totalScore >= 63 ? 'CONTROL-UPPER' : 'CONTROL-LOWER';
+            } else if (totalScore >= 26) {
+                // PR Collapse tier - 2 codes
+                claimCode = totalScore >= 38 ? 'COLLAPSE-MODERATE' : 'COLLAPSE-SEVERE';
+            } else {
+                // Organizational Disaster tier - 2 codes
+                claimCode = totalScore >= 13 ? 'DISASTER-CRITICAL' : 'DISASTER-TOTAL';
+            }
 
             // Show results screen
             document.getElementById('game-screen').classList.remove('active');
